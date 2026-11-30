@@ -1,0 +1,11 @@
+category,product_id,product_name,units_sold,revenue,rank_in_category
+Accessories,10,Keyboard,54,21600000.00,1
+Accessories,8,Backpack,60,21000000.00,2
+Accessories,9,Mouse,72,10800000.00,3
+Electronics,2,Phone,104,364000000.00,1
+Electronics,1,Laptop,25,187500000.00,2
+Electronics,4,Monitor,20,42000000.00,3
+Electronics,3,Headphones,88,22000000.00,4
+Furniture,5,Chair,67,93800000.00,1
+Furniture,6,Table,24,28800000.00,2
+Furniture,7,Bookshelf,6,5400000.00,3

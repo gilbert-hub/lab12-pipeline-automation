@@ -96,8 +96,36 @@ def retail_pipeline():
         finally:
             con.close()
 
+    @task
+    def export_marts() -> list[str]:
+        import duckdb
+
+        export_dir = LAB_HOME / "exports"
+        export_dir.mkdir(parents=True, exist_ok=True)
+
+        marts = [
+            "mart_monthly_revenue",
+            "mart_sales_region_month",
+            "mart_top5_products_per_category",
+            "mart_revenue_growth",
+            "mart_top_customers",
+        ]
+
+        con = duckdb.connect(str(DB_PATH), read_only=True)
+        exported_files = []
+        try:
+            for mart in marts:
+                out_path = export_dir / f"{mart}.csv"
+                con.sql(f"COPY dw.{mart} TO '{out_path}' (HEADER, DELIMITER ',')")
+                print(f"Exported dw.{mart} -> {out_path}")
+                exported_files.append(str(out_path))
+        finally:
+            con.close()
+
+        return exported_files
+
     loaded = extract_load(check_source_files())
-    loaded >> dbt_run >> dbt_test >> report()
+    loaded >> dbt_run >> dbt_test >> [report(), export_marts()]
 
 
 retail_pipeline()
